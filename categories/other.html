@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfoCollector · 其他</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f3f5f8; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 15px; line-height: 1.65; }
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+header.site { background: linear-gradient(135deg, #12355b 0%, #1d4e89 60%, #2563a8 100%); color: #fff; padding: 22px 0 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, .18); }
+header.site h1 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+header.site h1 a { color: #fff; }
+header.site .sub { margin: 4px 0 12px; color: #cfe0f5; font-size: 13px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; font-size: 12.5px; }
+.nav a { color: #e6effb; padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); white-space: nowrap; }
+.nav a:hover { background: rgba(255, 255, 255, .2); text-decoration: none; }
+.nav a.active { background: #fff; color: #12355b; font-weight: 600; }
+.nav-label { color: #9fc0e4; margin-left: 4px; }
+.nav-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, .25); margin: 0 2px; }
+main { padding: 20px 0 40px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { background: #fff; border-radius: 12px; padding: 10px 13px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); border-top: 3px solid #2563a8; }
+.stat .num { font-size: 22px; font-weight: 700; color: #12355b; line-height: 1.2; }
+.stat .label { font-size: 12px; color: #64748b; margin-top: 2px; }
+.stat.ai { border-top-color: #0f766e; } .stat.pending { border-top-color: #94a3b8; }
+.panel { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.filters input[type="search"], .filters select { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 14px; background: #fff; color: #1f2937; }
+.filters input[type="search"] { flex: 1 1 220px; min-width: 180px; }
+.filters label.check { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #475569; cursor: pointer; user-select: none; }
+.count { margin: 10px 2px 0; font-size: 13px; color: #64748b; }
+.count strong { color: #12355b; }
+.list { display: grid; gap: 12px; }
+.card { background: #fff; border-radius: 12px; padding: 14px 16px 10px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); border: 1px solid transparent; transition: border-color .15s, box-shadow .15s; }
+.card:hover { border-color: #bfd3ea; box-shadow: 0 3px 12px rgba(30, 64, 120, .12); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; color: #fff; background: #64748b; white-space: nowrap; }
+.badge.ai-cat { background: #0f766e; font-weight: 600; }
+.badge.t-planning { background: #2563eb; } .badge.t-investment { background: #d97706; } .badge.t-computer { background: #7c3aed; } .badge.t-ai { background: #db2777; } .badge.t-other { background: #94a3b8; }
+.score { font-size: 12px; color: #64748b; background: #f1f5f9; border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+.score.hot { color: #b45309; background: #fef3c7; font-weight: 600; }
+.card h2 { margin: 2px 0 6px; font-size: 17px; line-height: 1.45; font-weight: 600; }
+.card h2 a { color: #12355b; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: #64748b; margin-bottom: 6px; }
+.summary { margin: 4px 0 8px; color: #334155; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.summary .ai-label { display: inline-block; font-size: 11px; font-weight: 600; color: #fff; background: #0f766e; border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
+.terms { font-size: 12px; color: #64748b; margin-bottom: 8px; line-height: 1.9; }
+.term { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 5px; padding: 0 6px; margin: 0 4px 2px 0; }
+.term.ai { background: #ecfdf5; color: #047857; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e2e8f0; padding-top: 8px; font-size: 12.5px; color: #64748b; }
+.card-foot .go { font-weight: 600; }
+.empty { text-align: center; color: #64748b; padding: 36px 10px; background: #fff; border-radius: 12px; }
+.more { display: flex; justify-content: center; margin-top: 16px; }
+.more button { border: 1px solid #cbd5e1; background: #fff; color: #1d4ed8; border-radius: 99px; padding: 8px 22px; font-size: 14px; cursor: pointer; }
+.more button:hover { background: #eff6ff; }
+footer.site { text-align: center; color: #94a3b8; font-size: 12px; padding: 18px 10px 30px; }
+@media (max-width: 640px) { header.site h1 { font-size: 21px; } .card h2 { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1><a href="../index.html">InfoCollector</a></h1>
+    <p class="sub">地方政策信息库 · 广东省 · 广州市 · 南沙区 · 增城区 ｜ 共收录 496 篇，已 AI 分类 496 篇，数据更新于 2026-12-18 08:38:08</p>
+    <nav class="nav"><a href="../index.html">全部</a><span class="nav-sep"></span><span class="nav-label">AI 分类</span><a href="../categories/policy.html">地区政策类</a><a href="../categories/planning.html">地区规划类</a><a href="../categories/development.html">地区发展类</a><a href="../categories/investment.html">地区投资类</a><a href="../categories/funding.html">地区资金补贴类</a><a href="../categories/announcement.html">地区政务公告类</a><a href="../categories/statistics.html">地区统计数据类</a><a href="../categories/other.html" class="active">其他</a><span class="nav-sep"></span><span class="nav-label">主题</span><a href="../topics/planning.html">规划与政策</a><a href="../topics/investment.html">投资与资金倾向</a><a href="../topics/computer.html">计算机与软件产业</a><a href="../topics/ai.html">人工智能</a><span class="nav-sep"></span><span class="nav-label">地区</span><a href="../regions/guangdong.html">广东省</a><a href="../regions/guangzhou.html">广州市</a><a href="../regions/nansha.html">南沙区</a><a href="../regions/zengcheng.html">增城区</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats"><div class="stat"><div class="num">496</div><div class="label">总收录</div></div><div class="stat ai"><div class="num">496</div><div class="label">已 AI 分类</div></div><div class="stat pending"><div class="num">0</div><div class="label">待 AI 分类</div></div><div class="stat ai"><div class="num">79</div><div class="label">地区政策类</div></div><div class="stat ai"><div class="num">76</div><div class="label">地区规划类</div></div><div class="stat ai"><div class="num">29</div><div class="label">地区发展类</div></div><div class="stat ai"><div class="num">24</div><div class="label">地区投资类</div></div><div class="stat ai"><div class="num">122</div><div class="label">地区资金补贴类</div></div><div class="stat ai"><div class="num">156</div><div class="label">地区政务公告类</div></div><div class="stat ai"><div class="num">2</div><div class="label">地区统计数据类</div></div><div class="stat ai"><div class="num">8</div><div class="label">其他</div></div></section>
+  <section class="panel">
+    <div class="filters">
+      <input id="q" type="search" placeholder="搜索标题、AI 摘要、标签、文号…" autocomplete="off">
+      
+      <select id="region" title="地区"><option value="">全部地区</option><option value="广东省">广东省</option><option value="广州市">广州市</option><option value="南沙区">南沙区</option><option value="增城区">增城区</option></select>
+      <select id="topic" title="主题"><option value="">全部主题</option><option value="planning">规划与政策</option><option value="investment">投资与资金倾向</option><option value="computer">计算机与软件产业</option><option value="ai">人工智能</option><option value="other">其他（未命中主题）</option></select>
+      <select id="source" title="来源栏目"><option value="">全部来源</option></select>
+      <select id="sort" title="排序">
+        <option value="date">按发布日期（最新优先）</option>
+        <option value="seen">按采集时间（最新优先）</option>
+        <option value="score">按规则相关度</option>
+      </select>
+      <label class="check"><input id="onlyMatched" type="checkbox"> 只看规则命中（≥ 3）</label>
+    </div>
+  </section>
+  <div id="count" class="count"></div>
+  <section id="list" class="list"></section>
+  <div class="more"><button id="more-btn" type="button"></button></div>
+</main>
+<footer class="site">本页由 InfoCollector 自动生成，非官方页面；数据来自各政府门户公开栏目，AI 摘要与分类由模型生成，仅供参考，请以原文为准。</footer>
+<script>window.__PAGE_DATA__ = {"records":[{"id":233,"title":"隐私声明","url":"https://gxj.gz.gov.cn/syys/db/yssm/content/post_10863070.html","published_date":"2026-06-20","region":"广州市","level":"市级","source_id":"gxj_tzgg","source_name":"广州市工业和信息化局·通知公告","category":"通知公告","score":2,"primary_topic":"computer","topic_ids":["computer"],"topics":["计算机与软件产业"],"matched_terms":["服务器","信息化"],"doc_no":"","department":"","summary":"感谢您光临广州市工业和信息化局网站,为保护您个人资料及维护线上隐私权,针对本网站隐私说明如下: 1、本网站所提供的服务会自动收集有关访问者的信息,这些信息包括访问者人数、访问时间、访问页面、来访地址等,本网站使用这些信息来对我们的服务器进行分析和对网站进行管理。 2、本网站为了给您提供更加周到的个性化服务而运用了Cookies技术,请参考Cookies技术的…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"广州市工业和信息化局网站发布隐私声明，说明网站会自动收集访问者人数、访问时间、访问页面、来访地址等信息用于服务器分析和网站管理，使用Cookies技术，并对其他网站链接、访客注册发布信息的使用范围及联络方式作出说明。","ai_tags":["隐私声明","网站","个人信息保护","工信局"],"ai_audience":"网站访问者、企业公众","ai_confidence":0.9,"ai_model":"assistant-direct"},{"id":232,"title":"网站帮助","url":"https://gxj.gz.gov.cn/syys/db/wzbz/content/post_10863069.html","published_date":"2026-06-20","region":"广州市","level":"市级","source_id":"gxj_tzgg","source_name":"广州市工业和信息化局·通知公告","category":"通知公告","score":3,"primary_topic":"planning","topic_ids":["planning","investment","computer"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业"],"matched_terms":["规划","申报","信息化"],"doc_no":"","department":"","summary":"广州市工业和信息化局部门网站主要为浏览者提供政务与办事服务等方面信息。为了方便您的浏览,网站帮助将指导用户如何便捷地查询到各类信息以及如何使用网站的功能。 信息浏览帮助 网站分为首页、政务公开、网上办事、互动交流和专题专栏五个频道。 1、首页:发布我局最新文件公告通知、政务要闻、产业政策、企业申报等资讯,并设有业务专区、视频专区等重点工作内容。 2、政务公开…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"广州市工业和信息化局门户网站“网站帮助”页面,介绍网站首页、政务公开、网上办事、互动交流、专题专栏五大频道的信息浏览与使用方法,并说明网站发布的规范性文件以纸质文本为准,对通过链接提供的外部网站内容不进行控制、不承担责任。","ai_tags":["网站帮助","办事指南","政务公开","广州市工信局"],"ai_audience":"广州市工信局网站访问者、办事企业","ai_confidence":0.88,"ai_model":"assistant-direct"},{"id":231,"title":"关于我们","url":"https://gxj.gz.gov.cn/syys/db/gywm/content/post_10863068.html","published_date":"2026-06-20","region":"广州市","level":"市级","source_id":"gxj_tzgg","source_name":"广州市工业和信息化局·通知公告","category":"通知公告","score":1,"primary_topic":"computer","topic_ids":["computer"],"topics":["计算机与软件产业"],"matched_terms":["信息化"],"doc_no":"","department":"","summary":"广州市工业和信息化局网站是广州市工业和信息化局主办、广州市工业和信息化产业发展中心承办的政府网站,是广州市工业和信息化局政务信息公开的平台。","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"该页面为广州市工业和信息化局网站“关于我们”栏目，介绍网站由广州市工业和信息化局主办、广州市工业和信息化产业发展中心承办，是市工信局政务信息公开的平台，未涉及具体政策、资金或产业事项。","ai_tags":["网站简介","政务公开","工信局"],"ai_audience":"需了解广州市工信局网站职责的公众","ai_confidence":0.95,"ai_model":"assistant-direct"},{"id":234,"title":"联系我们","url":"https://gxj.gz.gov.cn/syys/db/lxwm/content/post_10580521.html","published_date":"2025-12-05","region":"广州市","level":"市级","source_id":"gxj_tzgg","source_name":"广州市工业和信息化局·通知公告","category":"通知公告","score":0,"primary_topic":"","topic_ids":[],"topics":[],"matched_terms":[],"doc_no":"","department":"","summary":"单位地址:广州市府前路1号市府大院 邮政编码:510032 办公时间:周一至周五,9:00-12:00,14:00-18:00(节假日、公休日除外) 联系电话:020-12345、[电话已隐去] 信访投诉电话:020-12345、[电话已隐去] 传真:[电话已隐去] 网址:https://gxj.gz.gov.cn/","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"广州市工业和信息化局“联系我们”页面，公布单位地址为广州市府前路1号市府大院，邮政编码510032，办公时间为周一至周五9:00—12:00、14:00—18:00，联系电话020-12345、[电话已隐去]，并列出信访投诉电话、传真及官方网址。","ai_tags":["联系方式","政务公开","机构信息"],"ai_audience":"需联系广州市工信局的办事群众和企业","ai_confidence":0.95,"ai_model":"assistant-direct"},{"id":416,"title":"联系我们","url":"http://www.zc.gov.cn/fzlm/lxwm/content/post_3837130.html","published_date":"2023-10-31","region":"增城区","level":"区级","source_id":"zc_tzzc","source_name":"广州市增城区人民政府·投资政策","category":"投资政策","score":0,"primary_topic":"","topic_ids":[],"topics":[],"matched_terms":[],"doc_no":"","department":"","summary":"广州12345政务服务便民热线:020-12345———广州市增城区人民政府门户网站编辑部门 联系邮箱:[邮箱已隐去] 办公时间:工作日上午9:00-12:00;下午14:00-18:00 受理范围:仅接收本网站技术咨询、建议。如有其他方面业务问题,请咨询各相关业务部门,联系方式可点击工作机构栏目查询。","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"广州市增城区人民政府门户网站“联系我们”页面,提供广州12345政务服务便民热线(020-12345)及网站编辑部门联系邮箱和办公时间(工作日上午9:00-12:00,下午14:00-18:00),并说明受理范围仅限网站技术咨询和建议,其他业务问题请咨询各相关业务部门。","ai_tags":["联系方式","政务服务","网站咨询","增城区"],"ai_audience":"增城区政府网站用户、办事群众","ai_confidence":0.88,"ai_model":"assistant-direct"},{"id":151,"title":"广东省发展和改革研究院(广东省产业发展研究院)","url":"https://drc.gd.gov.cn/wgj_zsdw/content/post_3318610.html","published_date":"2019-06-11","region":"广东省","level":"省级","source_id":"drc_ywtz","source_name":"广东省发展和改革委员会·业务通知","category":"业务通知","score":3,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["规划","重大项目","融资"],"doc_no":"","department":"","summary":"是广东省发展和改革委员会的直属科研单位,下设办公室、产业经济研究中心、投融资研究中心、绿色发展与能源研究中心、区域协调与开放发展研究中心、社会发展与经济体制研究中心、价格政策研究中心共7个内设机构。 广东省发展和改革研究院(广东省产业发展研究院)的主要任务是:围绕省委、省政府的决策部署和中心工作,对全省经济社会发展重大战略、重大规划和重大项目开展研究;对涉及…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"该文介绍广东省发展和改革研究院（广东省产业发展研究院）的机构设置与职责：该院是广东省发展改革委直属科研单位，下设办公室及产业经济、投融资、绿色发展与能源、区域协调与开放发展、社会发展与经济体制、价格政策等7个内设机构，主要承担全省经济社会发展重大战略、规划和项目研究、经济态势跟踪预测等任务。","ai_tags":["发改研究院","机构简介","产业发展","智库","联系方式"],"ai_audience":"需了解或联系该研究院的政府部门、企业与研究机构","ai_confidence":0.72,"ai_model":"assistant-direct"},{"id":154,"title":"广东省价格监测中心","url":"https://drc.gd.gov.cn/wgj_zsdw/content/post_3318633.html","published_date":"2019-06-06","region":"广东省","level":"省级","source_id":"drc_ywtz","source_name":"广东省发展和改革委员会·业务通知","category":"业务通知","score":0,"primary_topic":"","topic_ids":[],"topics":[],"matched_terms":[],"doc_no":"","department":"","summary":"是广东省发展和改革委员会直属参公单位。主要职能:承担对重要商品、服务价格与市场供求的变动情况进行监测、调查、分析、预报,并及时提出政策建议;对国家重要经济政策在价格领域的影响进行跟踪和反馈。 【联系方式】 地址:广州市应元路5号3楼 电话:[电话已隐去] 联系人:杨平 相关附件: 相关导读:","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"广东省价格监测中心为广东省发展和改革委员会直属参公单位，主要承担重要商品、服务价格与市场供求变动的监测、调查、分析和预报，对国家重要经济政策在价格领域的影响进行跟踪反馈，并公布地址、联系电话及联系人等信息。","ai_tags":["价格监测","机构职能","发改委"],"ai_audience":"需了解广东省价格监测机构职能的公众","ai_confidence":0.8,"ai_model":"assistant-direct"},{"id":152,"title":"广东省发展和改革委员会价格认定中心","url":"https://drc.gd.gov.cn/wgj_zsdw/content/post_3318614.html","published_date":"2019-06-06","region":"广东省","level":"省级","source_id":"drc_ywtz","source_name":"广东省发展和改革委员会·业务通知","category":"业务通知","score":0,"primary_topic":"","topic_ids":[],"topics":[],"matched_terms":[],"doc_no":"","department":"","summary":"是广东省发展和改革委员会直属事业单位。其主要职能是:负责对纪检监察、司法、行政工作中所涉及的,价格不明或者价格有争议的,实行市场调节价的有形产品、无形资产和各类有偿服务进行价格确认工作,承担涉嫌违纪案件,涉嫌刑事案件,行政诉讼、复议及处罚案件,行政征收、征用及执法活动,国家赔偿、补偿事项等情形的价格认定和价格认定复核工作;负责全省价格争议调解处理、价格认定业…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"其他","ai_summary":"广东省发展和改革委员会价格认定中心是省发展改革委直属事业单位，主要负责对纪检监察、司法、行政工作中价格不明或有争议的实行市场调节价的有形产品、无形资产和各类有偿服务进行价格确认，承担价格认定复核、全省价格争议调解处理及价格认定业务指导等工作。","ai_tags":["价格认定","事业单位","职能介绍","价格争议调解"],"ai_audience":"需办理价格认定的司法机关、行政单位及当事人","ai_confidence":0.85,"ai_model":"assistant-direct"}],"topics":[{"id":"planning","name":"规划与政策"},{"id":"investment","name":"投资与资金倾向"},{"id":"computer","name":"计算机与软件产业"},{"id":"ai","name":"人工智能"}],"regions":["广东省","广州市","南沙区","增城区"],"sources":["广东省人民政府·文件库（全部文件）","广东省发展和改革委员会·业务通知","广东省工业和信息化厅·政策规划","广东省工业和信息化厅·项目资金","广东省科学技术厅·通知公告","广州市人民政府·通知公告","广州市南沙区人民政府·投资动态","广州市南沙区人民政府·政策文件","广州市南沙区人民政府·通知公告","广州市发展和改革委员会·发展规划","广州市发展和改革委员会·通知公告","广州市增城区人民政府·投资信息","广州市增城区人民政府·投资政策","广州市增城区人民政府·政策解读（文字解读）","广州市增城区人民政府·规划计划","广州市增城区人民政府·通知公告","广州市工业和信息化局·政策原文","广州市工业和信息化局·结果公示","广州市工业和信息化局·通知公告","广州市工业和信息化局·项目征集","广州市科学技术局·文件公告"],"category":{"type":"category","id":"其他"},"minScore":3,"updatedAt":"2026-12-18 08:38:08","totalAll":496,"aiCategories":["地区政策类","地区规划类","地区发展类","地区投资类","地区资金补贴类","地区政务公告类","地区统计数据类","其他"],"hasPending":false};</script>
+<script>
+(function () {
+  const D = window.__PAGE_DATA__ || {records: [], topics: [], regions: [], sources: [], category: {}, minScore: 3, aiCategories: [], hasPending: false};
+  const PAGE_SIZE = 48;
+  const cat = D.category || {};
+  const state = {
+    q: "",
+    region: cat.type === "region" ? cat.id : "",
+    topic: cat.type === "topic" ? cat.id : "",
+    aiCategory: cat.type === "category" ? cat.id : "",
+    source: "",
+    onlyMatched: false,
+    sort: "date",
+    limit: PAGE_SIZE
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+  function topicClass(id) {
+    return ["planning", "investment", "computer", "ai"].indexOf(id) >= 0 ? "t-" + id : "t-other";
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    let arr = D.records.filter((r) => {
+      if (state.aiCategory) {
+        if (state.aiCategory === "__pending__") { if (r.ai_category) return false; }
+        else if (r.ai_category !== state.aiCategory) return false;
+      }
+      if (state.region && r.region !== state.region) return false;
+      if (state.topic) {
+        if (state.topic === "other") { if (r.topic_ids.length > 0) return false; }
+        else if (r.topic_ids.indexOf(state.topic) < 0) return false;
+      }
+      if (state.source && r.source_name !== state.source) return false;
+      if (state.onlyMatched && r.score < D.minScore) return false;
+      if (q) {
+        const hay = [r.title, r.ai_summary, r.summary, r.ai_tags.join(" "), r.matched_terms.join(" "), r.ai_category, r.doc_no, r.department, r.region, r.source_name, r.topics.join(" ")].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    const byDate = (a, b) => String(b.published_date || "").localeCompare(String(a.published_date || "")) || String(b.id || "").localeCompare(String(a.id || ""));
+    if (state.sort === "score") arr.sort((a, b) => b.score - a.score || byDate(a, b));
+    else if (state.sort === "seen") arr.sort((a, b) => String(b.first_seen_at || "").localeCompare(String(a.first_seen_at || "")) || byDate(a, b));
+    else arr.sort((a, b) => byDate(a, b) || b.score - a.score);
+    return arr;
+  }
+
+  function card(r) {
+    let badges = r.ai_category
+      ? '<span class="badge ai-cat">' + esc(r.ai_category) + "</span>"
+      : '<span class="badge t-other">待AI分类</span>';
+    if (r.topics.length) {
+      badges += r.topics.map((t, i) => '<span class="badge ' + topicClass(r.topic_ids[i]) + '">' + esc(t) + "</span>").join("");
+    }
+    const tags = (r.ai_tags && r.ai_tags.length) ? r.ai_tags : (r.matched_terms || []);
+    const usingAiTags = (r.ai_tags && r.ai_tags.length) ? true : false;
+    const terms = tags.slice(0, 10).map((t) => '<span class="term' + (usingAiTags ? " ai" : "") + '">' + esc(t) + "</span>").join("");
+    const moreTerms = tags.length > 10 ? '<span class="term">+' + (tags.length - 10) + "</span>" : "";
+    const url = esc(r.url);
+    const scoreHot = r.score >= D.minScore ? " hot" : "";
+    const summaryHtml = r.ai_summary
+      ? '<p class="summary"><span class="ai-label">AI 摘要</span>' + esc(r.ai_summary) + "</p>"
+      : (r.summary ? '<p class="summary">' + esc(r.summary) + "</p>" : "");
+    return '<article class="card">'
+      + '<div class="card-top"><div class="badges">' + badges + '</div><span class="score' + scoreHot + '">规则相关度 ' + r.score + "</span></div>"
+      + '<h2><a href="' + url + '" target="_blank" rel="noopener">' + esc(r.title) + "</a></h2>"
+      + '<div class="meta"><span>📅 ' + esc(r.published_date || "未知日期") + "</span>"
+      + "<span>📍 " + esc(r.region || "") + " · " + esc(r.level || "") + "</span>"
+      + "<span>🏛 " + esc(r.source_name || "") + "</span>"
+      + (r.doc_no ? "<span>📄 " + esc(r.doc_no) + "</span>" : "")
+      + (r.ai_audience ? "<span>🎯 " + esc(r.ai_audience) + "</span>" : "")
+      + "</div>"
+      + summaryHtml
+      + (terms ? '<div class="terms">' + (usingAiTags ? "AI 标签：" : "命中：") + terms + moreTerms + "</div>" : "")
+      + '<div class="card-foot"><span>' + (r.attachments ? "附件 " + r.attachments + " 个（已下载 " + r.attachments_downloaded + "）" : "无附件") + "</span>"
+      + '<a class="go" href="' + url + '" target="_blank" rel="noopener">查看原文 ↗</a></div>'
+      + "</article>";
+  }
+
+  function render() {
+    const arr = filtered();
+    const shown = arr.slice(0, state.limit);
+    const list = $("list");
+    if (!shown.length) {
+      list.innerHTML = '<div class="empty">没有符合条件的文章，换个关键词或筛选条件试试。</div>';
+    } else {
+      list.innerHTML = shown.map(card).join("");
+    }
+    $("count").innerHTML = "显示 <strong>" + shown.length + "</strong> / 共 <strong>" + arr.length + "</strong> 篇"
+      + (arr.length !== D.records.length ? "（当前页面范围共 " + D.records.length + " 篇）" : "");
+    const btn = $("more-btn");
+    if (btn) {
+      if (shown.length < arr.length) {
+        btn.style.display = "inline-block";
+        btn.textContent = "加载更多（还有 " + (arr.length - shown.length) + " 篇）";
+      } else {
+        btn.style.display = "none";
+      }
+    }
+  }
+
+  function bind() {
+    const q = $("q");
+    if (q) q.addEventListener("input", () => { state.q = q.value; state.limit = PAGE_SIZE; render(); });
+    ["aiCategory", "region", "topic", "source", "sort"].forEach((key) => {
+      const el = $(key);
+      if (el) el.addEventListener("change", () => { state[key] = el.value; state.limit = PAGE_SIZE; render(); });
+    });
+    const only = $("onlyMatched");
+    if (only) only.addEventListener("change", () => { state.onlyMatched = only.checked; state.limit = PAGE_SIZE; render(); });
+    const btn = $("more-btn");
+    if (btn) btn.addEventListener("click", () => { state.limit += PAGE_SIZE; render(); });
+  }
+
+  function fillSelect(id, items) {
+    const el = $(id);
+    if (!el) return;
+    items.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.value;
+      opt.textContent = item.label;
+      el.appendChild(opt);
+    });
+  }
+
+  fillSelect("aiCategory", (D.aiCategories || []).map((c) => ({value: c, label: c})).concat(D.hasPending ? [{value: "__pending__", label: "待AI分类"}] : []));
+  fillSelect("region", D.regions.map((r) => ({value: r, label: r})));
+  fillSelect("topic", D.topics.map((t) => ({value: t.id, label: t.name})).concat([{value: "other", label: "其他（未命中主题）"}]));
+  fillSelect("source", D.sources.map((s) => ({value: s, label: s})));
+  bind();
+  render();
+})();
+</script>
+</body>
+</html>

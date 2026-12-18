@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfoCollector · 地区投资类</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f3f5f8; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 15px; line-height: 1.65; }
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+header.site { background: linear-gradient(135deg, #12355b 0%, #1d4e89 60%, #2563a8 100%); color: #fff; padding: 22px 0 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, .18); }
+header.site h1 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+header.site h1 a { color: #fff; }
+header.site .sub { margin: 4px 0 12px; color: #cfe0f5; font-size: 13px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; font-size: 12.5px; }
+.nav a { color: #e6effb; padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); white-space: nowrap; }
+.nav a:hover { background: rgba(255, 255, 255, .2); text-decoration: none; }
+.nav a.active { background: #fff; color: #12355b; font-weight: 600; }
+.nav-label { color: #9fc0e4; margin-left: 4px; }
+.nav-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, .25); margin: 0 2px; }
+main { padding: 20px 0 40px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { background: #fff; border-radius: 12px; padding: 10px 13px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); border-top: 3px solid #2563a8; }
+.stat .num { font-size: 22px; font-weight: 700; color: #12355b; line-height: 1.2; }
+.stat .label { font-size: 12px; color: #64748b; margin-top: 2px; }
+.stat.ai { border-top-color: #0f766e; } .stat.pending { border-top-color: #94a3b8; }
+.panel { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.filters input[type="search"], .filters select { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 14px; background: #fff; color: #1f2937; }
+.filters input[type="search"] { flex: 1 1 220px; min-width: 180px; }
+.filters label.check { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #475569; cursor: pointer; user-select: none; }
+.count { margin: 10px 2px 0; font-size: 13px; color: #64748b; }
+.count strong { color: #12355b; }
+.list { display: grid; gap: 12px; }
+.card { background: #fff; border-radius: 12px; padding: 14px 16px 10px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); border: 1px solid transparent; transition: border-color .15s, box-shadow .15s; }
+.card:hover { border-color: #bfd3ea; box-shadow: 0 3px 12px rgba(30, 64, 120, .12); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; color: #fff; background: #64748b; white-space: nowrap; }
+.badge.ai-cat { background: #0f766e; font-weight: 600; }
+.badge.t-planning { background: #2563eb; } .badge.t-investment { background: #d97706; } .badge.t-computer { background: #7c3aed; } .badge.t-ai { background: #db2777; } .badge.t-other { background: #94a3b8; }
+.score { font-size: 12px; color: #64748b; background: #f1f5f9; border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+.score.hot { color: #b45309; background: #fef3c7; font-weight: 600; }
+.card h2 { margin: 2px 0 6px; font-size: 17px; line-height: 1.45; font-weight: 600; }
+.card h2 a { color: #12355b; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: #64748b; margin-bottom: 6px; }
+.summary { margin: 4px 0 8px; color: #334155; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.summary .ai-label { display: inline-block; font-size: 11px; font-weight: 600; color: #fff; background: #0f766e; border-radius: 4px; padding: 0 5px; margin-right: 6px; vertical-align: 1px; }
+.terms { font-size: 12px; color: #64748b; margin-bottom: 8px; line-height: 1.9; }
+.term { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 5px; padding: 0 6px; margin: 0 4px 2px 0; }
+.term.ai { background: #ecfdf5; color: #047857; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e2e8f0; padding-top: 8px; font-size: 12.5px; color: #64748b; }
+.card-foot .go { font-weight: 600; }
+.empty { text-align: center; color: #64748b; padding: 36px 10px; background: #fff; border-radius: 12px; }
+.more { display: flex; justify-content: center; margin-top: 16px; }
+.more button { border: 1px solid #cbd5e1; background: #fff; color: #1d4ed8; border-radius: 99px; padding: 8px 22px; font-size: 14px; cursor: pointer; }
+.more button:hover { background: #eff6ff; }
+footer.site { text-align: center; color: #94a3b8; font-size: 12px; padding: 18px 10px 30px; }
+@media (max-width: 640px) { header.site h1 { font-size: 21px; } .card h2 { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1><a href="../index.html">InfoCollector</a></h1>
+    <p class="sub">地方政策信息库 · 广东省 · 广州市 · 南沙区 · 增城区 ｜ 共收录 496 篇，已 AI 分类 496 篇，数据更新于 2026-12-18 08:38:08</p>
+    <nav class="nav"><a href="../index.html">全部</a><span class="nav-sep"></span><span class="nav-label">AI 分类</span><a href="../categories/policy.html">地区政策类</a><a href="../categories/planning.html">地区规划类</a><a href="../categories/development.html">地区发展类</a><a href="../categories/investment.html" class="active">地区投资类</a><a href="../categories/funding.html">地区资金补贴类</a><a href="../categories/announcement.html">地区政务公告类</a><a href="../categories/statistics.html">地区统计数据类</a><a href="../categories/other.html">其他</a><span class="nav-sep"></span><span class="nav-label">主题</span><a href="../topics/planning.html">规划与政策</a><a href="../topics/investment.html">投资与资金倾向</a><a href="../topics/computer.html">计算机与软件产业</a><a href="../topics/ai.html">人工智能</a><span class="nav-sep"></span><span class="nav-label">地区</span><a href="../regions/guangdong.html">广东省</a><a href="../regions/guangzhou.html">广州市</a><a href="../regions/nansha.html">南沙区</a><a href="../regions/zengcheng.html">增城区</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats"><div class="stat"><div class="num">496</div><div class="label">总收录</div></div><div class="stat ai"><div class="num">496</div><div class="label">已 AI 分类</div></div><div class="stat pending"><div class="num">0</div><div class="label">待 AI 分类</div></div><div class="stat ai"><div class="num">79</div><div class="label">地区政策类</div></div><div class="stat ai"><div class="num">76</div><div class="label">地区规划类</div></div><div class="stat ai"><div class="num">29</div><div class="label">地区发展类</div></div><div class="stat ai"><div class="num">24</div><div class="label">地区投资类</div></div><div class="stat ai"><div class="num">122</div><div class="label">地区资金补贴类</div></div><div class="stat ai"><div class="num">156</div><div class="label">地区政务公告类</div></div><div class="stat ai"><div class="num">2</div><div class="label">地区统计数据类</div></div><div class="stat ai"><div class="num">8</div><div class="label">其他</div></div></section>
+  <section class="panel">
+    <div class="filters">
+      <input id="q" type="search" placeholder="搜索标题、AI 摘要、标签、文号…" autocomplete="off">
+      
+      <select id="region" title="地区"><option value="">全部地区</option><option value="广东省">广东省</option><option value="广州市">广州市</option><option value="南沙区">南沙区</option><option value="增城区">增城区</option></select>
+      <select id="topic" title="主题"><option value="">全部主题</option><option value="planning">规划与政策</option><option value="investment">投资与资金倾向</option><option value="computer">计算机与软件产业</option><option value="ai">人工智能</option><option value="other">其他（未命中主题）</option></select>
+      <select id="source" title="来源栏目"><option value="">全部来源</option></select>
+      <select id="sort" title="排序">
+        <option value="date">按发布日期（最新优先）</option>
+        <option value="seen">按采集时间（最新优先）</option>
+        <option value="score">按规则相关度</option>
+      </select>
+      <label class="check"><input id="onlyMatched" type="checkbox"> 只看规则命中（≥ 3）</label>
+    </div>
+  </section>
+  <div id="count" class="count"></div>
+  <section id="list" class="list"></section>
+  <div class="more"><button id="more-btn" type="button"></button></div>
+</main>
+<footer class="site">本页由 InfoCollector 自动生成，非官方页面；数据来自各政府门户公开栏目，AI 摘要与分类由模型生成，仅供参考，请以原文为准。</footer>
+<script>window.__PAGE_DATA__ = {"records":[{"id":359,"title":"广州市规划和自然资源局南沙区分局2026NGY-27、2026NGY-28、2026NGY-29、2026NGY-30地块国有建设用地使用权网上挂牌出让成交结果公示","url":"http://www.gzns.gov.cn/zwgk/tzgg/content/post_11158219.html","published_date":"2026-12-17","region":"南沙区","level":"区级","source_id":"gzns_tzgg","source_name":"广州市南沙区人民政府·通知公告","category":"通知公告","score":8,"primary_topic":"planning","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["规划","用地"],"doc_no":"","department":"","summary":"广州市规划和自然资源局南沙区分局委托广州公共资源交易中心于2026年11月9日至2026年12月11日网上挂牌出让四宗国有建设用地使用权。上述宗地均于2026年12月15日成交,现将有关情况公布如下: 一、地块基本情况地块编号2026NGY-27地块位置南沙区珠江街道,万顷沙站南侧,灵新大道东侧(DZ0306006地块)规划用途新兴产业园用地(M9)土地面积…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市规划和自然资源局南沙区分局公示2026NGY-27至30四宗国有建设用地使用权网上挂牌出让成交结果，宗地位于南沙区珠江街道万顷沙站南侧，均为新兴产业园用地，成交价分别为4600万元、4571万元、10553万元、6802万元，受让单位均为广州南沙铁投运营管理有限公司。","ai_tags":["产业用地","土地出让","新兴产业园","成交公示","南沙"],"ai_audience":"产业用地竞买企业、园区开发商及招商部门","ai_confidence":0.93,"ai_model":"assistant-direct"},{"id":390,"title":"好技术觅“伯乐”!广州南沙再添重磅产业孵化基地","url":"http://www.gzns.gov.cn/tzns/tzdt/nsdt/content/post_11146002.html","published_date":"2026-12-11","region":"南沙区","level":"区级","source_id":"gzns_tzdt","source_name":"广州市南沙区人民政府·投资动态","category":"投资动态","score":15,"primary_topic":"investment","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["未来产业","战略性新兴产业","新质生产力","投资","申报","融资","基金","电子信息","芯片","硬件","低空经济","人工智能","AI","机器人","通用人工智能"],"doc_no":"","department":"","summary":"12月2日,全国重点实验室大湾区技术转移转化中心2026年度重点项目成果投融资对接会在广州南沙国际会展中心举行。 全国重点实验室大湾区技术转移转化中心(以下简称“全重大湾区中心”)创新采用“AI模型评估+市场主体评价”双轮遴选模式,并进行多轮筛选,最终梳理出73项具备高成长潜力的“源头技术、创新成果”,向产业界、投资界和地方政府重点推介,为“科技—产业—金融…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"全国重点实验室大湾区技术转移转化中心2026年度重点项目成果投融资对接会在广州南沙举行，以“AI模型评估+市场主体评价”双轮遴选推出73项高成长潜力成果，南沙产业孵化基地揭牌、首批7个项目签约，南沙已形成300亿元全链条基金体系。","ai_tags":["科技成果转化","投融资对接","产业孵化"],"ai_audience":"硬科技企业、投资机构、招商部门","ai_confidence":0.7,"ai_model":"assistant-direct"},{"id":420,"title":"增城区76亩节余工业用地成功出让","url":"http://www.zc.gov.cn/tz/tzzx/content/post_11144555.html","published_date":"2026-12-09","region":"增城区","level":"区级","source_id":"zc_tzzx","source_name":"广州市增城区人民政府·投资信息","category":"投资信息","score":9,"primary_topic":"investment","topic_ids":["planning","investment","computer"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业"],"matched_terms":["规划","产业体系","现代化产业体系","投资","用地","半导体"],"doc_no":"","department":"","summary":"拼经济 看增城 日前,位于增城经济技术开发区核心区创业大道南侧的一宗一类工业用地(M1)成功挂牌成交,受让单位为广州埃江科技产业发展有限公司,成交价6307万元。该地块宗地面积50888.16平方米(约76亩),属此前整合收回的企业节余用地。此次出让标志着我区在盘活节余低效用地、精准配置土地资源方面迈出坚实一步。 根据出让公告,该地块总计算容积率建筑面积不超…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"增城经济技术开发区核心区创业大道南侧一宗一类工业用地（M1）成功挂牌成交，受让方为广州埃江科技产业发展有限公司，成交价6307万元，宗地面积50888.16平方米（约76亩），属整合收回的企业节余用地。项目要求投资强度不低于654万元/亩，达产后年产值不低于4578万元/亩。","ai_tags":["工业用地","土地出让","存量用地","盘活","增城区"],"ai_audience":"工业制造企业、园区开发商、土地整备与招商部门","ai_confidence":0.9,"ai_model":"assistant-direct"},{"id":421,"title":"金融赋能绿美广东生态建设 打造林文旅融合示范新标杆","url":"http://www.zc.gov.cn/tz/tzzx/content/post_11140203.html","published_date":"2026-12-03","region":"增城区","level":"区级","source_id":"zc_tzzx","source_name":"广州市增城区人民政府·投资信息","category":"投资信息","score":7,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["行动方案","投资","招商","引资","股权投资","社会资本","基金"],"doc_no":"","department":"","summary":"大封门森林公园(资料图片) 高质量建设环南昆山—罗浮山引领区 12月1日,第四届广东林业博览会在梅州世界客商中心开幕。开幕式上,省林业局与国家开发银行、中国农业发展银行、中国农业银行等广东省分行共同发布金融支持广东林业高质量发展行动方案,并举行金融赋能林业发展、南粤绿美基金、招商引资等项目集中签约。 作为大封门森林公园林文旅融合项目实施主体,广州白水寨景区运…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"第四届广东林业博览会上，广州白水寨景区运营管理有限公司作为大封门森林公园林文旅融合项目实施主体，与广东南粤绿美生态投资基金、农行广东省分行签约，获基金1.5亿元股权投资和未来三年3.3亿元综合金融服务授信，资金专项用于景区林文旅项目建设运营，助力冲刺国家5A级旅游景区。","ai_tags":["南粤绿美基金","股权投资","林业文旅","白水寨","增城","银企合作"],"ai_audience":"文旅项目运营方、生态产业投资机构及增城景区","ai_confidence":0.78,"ai_model":"assistant-direct"},{"id":244,"title":"广州市工业和信息化局关于进一步深入摸查增资扩产工业项目的通知","url":"https://gxj.gz.gov.cn/yw/tzgg/content/post_11131557.html","published_date":"2026-12-01","region":"广州市","level":"市级","source_id":"gxj_tzgg","source_name":"广州市工业和信息化局·通知公告","category":"通知公告","score":6,"primary_topic":"computer","topic_ids":["investment","computer"],"topics":["投资与资金倾向","计算机与软件产业"],"matched_terms":["投资","投资计划","信息化"],"doc_no":"","department":"广州市工业和信息化局","summary":"各区工业和信息化主管部门,有关企业: 为贯彻落实制造业立市决策部署,确保现有企业增资扩产项目以更快的速度落地见效,市工业和信息化局面向全市范围征集现有企业有较明确投资计划但尚未实施的增资扩产项目,并优先为优质项目协调匹配各类资源,协调解决实施过程中的问题,支持企业在穗发展壮大。现将有关工作通知如下: 一、征集范围 全市已有较明确投资计划但尚未实施的工业企业…","attachments":1,"attachments_downloaded":1,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市工业和信息化局面向全市征集已有较明确投资计划但尚未实施的增资扩产工业项目，征集长期有效，企业可扫码自主报送或经各区工业和信息化主管部门推荐报送，优质项目将优先协调匹配各类资源、推动加快落地见效。","ai_tags":["增资扩产","工业投资","项目征集"],"ai_audience":"有增资扩产计划的工业企业","ai_confidence":0.78,"ai_model":"assistant-direct"},{"id":395,"title":"实现“云上供地”!广州南沙国土空间“一张图”打造营商环境新高地","url":"http://www.gzns.gov.cn/tzns/tzdt/nsdt/content/post_11106504.html","published_date":"2026-11-18","region":"南沙区","level":"区级","source_id":"gzns_tzdt","source_name":"广州市南沙区人民政府·投资动态","category":"投资动态","score":9,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["规划","十五五","产业布局","投资","招商","引资","土地出让","产业用地","用地"],"doc_no":"","department":"","summary":"自然资源管理和国土空间规划“一张图”(以下简称“国土空间‘一张图’”),是按照“统一底图、统一标准、统一规划、统一平台”要求,支撑自然资源部履行“两统一”核心职责的数字化平台。 截至目前,南沙国土空间“一张图”系统,融合了200余个图层,贯通起土地管理全链条。南沙充分释放国土空间“一张图”系统的数据价值,将土地管理成果直接转化为招商引资的竞争优势,在全国率先…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州南沙依托国土空间“一张图”推行“云上供地”，以200余个图层支撑招商地块线上披露、一图看地和弹性年期出让。近3年20年、30年弹性年期出让产业用地占比达80%，累计为企业节省土地购置成本超9亿元；2026年上半年出让产业用地23宗、3492亩，同比增长95.65%。","ai_tags":["云上供地","招商引资","国土空间一张图","弹性年期","土地出让"],"ai_audience":"拟在南沙拿地投资的产业项目方、招商与规自部门","ai_confidence":0.85,"ai_model":"assistant-direct"},{"id":209,"title":"广州科技创新基金受托管理机构和托管银行遴选结果公开","url":"http://kjj.gz.gov.cn/xxgk/zwdt/tztg/wjgg/content/post_11092972.html","published_date":"2026-11-09","region":"广州市","level":"市级","source_id":"kjj_wjgg","source_name":"广州市科学技术局·文件公告","category":"科技公告","score":5,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["管理办法","基金"],"doc_no":"穗科规字〔2026〕3号","department":"","summary":"根据《广州科技创新基金管理办法》(穗科规字〔2026〕3号)、《广州市科学技术局关于征集广州科技创新基金受托管理机构的通知》和《广州市科学技术局关于征集广州科技创新基金托管银行的通知》的有关要求,广州科技创新基金受托管理机构和托管银行遴选结果已于2026年10月28日至2026年11月5日在我局网站上公示。公示期间未收到关于遴选结果的异议,现予以公开。 附件…","attachments":2,"attachments_downloaded":2,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市科学技术局公开广州科技创新基金受托管理机构和托管银行遴选结果。根据《广州科技创新基金管理办法》等要求，遴选结果已于2026年10月28日至11月5日公示，公示期间未收到异议，现予以公开并附遴选结果名单。","ai_tags":["科技创新基金","受托管理机构","托管银行","遴选结果","广州"],"ai_audience":"股权投资机构、基金托管银行","ai_confidence":0.93,"ai_model":"assistant-direct"},{"id":425,"title":"第十二届广州国际投资年会今日启幕","url":"http://www.zc.gov.cn/tz/tzzx/content/post_11087964.html","published_date":"2026-11-04","region":"增城区","level":"区级","source_id":"zc_tzzx","source_name":"广州市增城区人民政府·投资信息","category":"投资信息","score":17,"primary_topic":"investment","topic_ids":["planning","investment","computer"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业"],"matched_terms":["产业体系","现代化产业体系","投资","招商","引资","奖励","股权投资","产业用地","用地","集成电路","芯片","半导体","智能网联","低空经济"],"doc_no":"","department":"","summary":"增城5大产业集聚区集中亮相 释放广州东部中心投资新机遇 湾区增城加速释放投资新机遇(资料图片) 11月4日,以“机遇之城、热气腾腾”为主题的第十二届广州国际投资年会在白云国际会议中心启幕。大会期间,广州重点推介全市35个产业集聚区,增城坐拥其中5个,占比达七分之一,全面释放广州东部中心重要承载区的投资新机遇。 同时,依托大会“走进广州”现代化产业考察等系列活…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"第十二届广州国际投资年会在白云国际会议中心启幕,广州重点推介35个产业集聚区,增城坐拥其中5个,涉及荔湖科创湖区、增江电子元器件、高性能复合材料、未来显示创新谷和低空生态城。1—10月增城新签约产业招商项目投资总额近900亿元,引进7个十亿级投资项目、1个营收百亿级项目。","ai_tags":["招商引资","广州国际投资年会","产业集聚区","增城区"],"ai_audience":"意向投资增城的制造业及低空经济企业","ai_confidence":0.93,"ai_model":"assistant-direct"},{"id":145,"title":"广东省发展改革委关于开展低空经济领域企业投资服务的通知","url":"https://drc.gd.gov.cn/ywtz/content/post_4975198.html","published_date":"2026-11-04","region":"广东省","level":"省级","source_id":"drc_ywtz","source_name":"广东省发展和改革委员会·业务通知","category":"业务通知","score":14,"primary_topic":"computer","topic_ids":["planning","investment","computer"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业"],"matched_terms":["战略性新兴产业","投资","引导基金","基金","电子信息","网络安全","5G","低空经济"],"doc_no":"","department":"广东省发展改革委","summary":"为抢抓低空经济发展窗口期,深化低空经济产业跨区域协同联动,充分释放广东空域保障有力、产业链配套完善、适航服务领先、场景供给丰富、出海通道通畅等综合优势,诚邀全国优质低空经济企业走进广东、共建粤港澳大湾区低空经济高地,共促产业跃升,共谋企业发展。现就开展低空经济领域企业投资服务有关事项通知如下: 一、服务对象 面向全国范围内依法注册、具有独立法人资格的低空经济…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广东省发展改革委发布低空经济领域企业投资服务通知，面向全国低空装备研发制造、核心零部件、运营服务等产业链企业及机构提供落地服务，包括建立协同对接台账、组织产业交流对接、协助对接空域审批、适航取证、试飞验证、资金基金等事项。文中称全省有通用机场70个、低空起降点超5500个、产业链企业超1.5万家。","ai_tags":["低空经济","招商引资","企业服务","产业落地"],"ai_audience":"低空经济产业链企业、意向在粤布局的投资方","ai_confidence":0.9,"ai_model":"assistant-direct"},{"id":401,"title":"广州南沙七大产业园区获重磅金融支持!","url":"http://www.gzns.gov.cn/tzns/tzdt/nsdt/content/post_11064136.html","published_date":"2026-10-23","region":"南沙区","level":"区级","source_id":"gzns_tzdt","source_name":"广州市南沙区人民政府·投资动态","category":"投资动态","score":15,"primary_topic":"planning","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["规划","实施方案","新质生产力","中长期","产业体系","现代化产业体系","投资","融资","产业用地","用地","集成电路","数字经济","信息化","机器人","智能制造"],"doc_no":"","department":"","summary":"为发挥产业园区作为产业升级主阵地和创新要素主要载体的场景作用,10月9日,市委金融办联合人民银行广东省分行、广东金融监管局、市发展改革委、市科技局、市工业和信息化局正式印发《广州推行“园区贷”实施方案》(以下简称《实施方案》)。“园区贷”将聚合优质金融资源,为培育壮大新质生产力、建设现代化产业体系注入金融动能。小南从广州市规划和自然资源局南沙区分局了解到,目…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市委金融办等部门于10月9日印发《广州推行“园区贷”实施方案》，围绕四方面提出10项重点任务，推动银行、投资、担保、保险、融资租赁等机构为产业园区企业提供全生命周期金融服务。南沙区现有大岗先进制造、万顷沙集成电路、黄阁国际汽车等七大重点产业园区，规划产业用地总面积47896亩。","ai_tags":["园区贷","产业园区","科技金融","南沙"],"ai_audience":"产业园运营方、园区内企业、金融机构","ai_confidence":0.75,"ai_model":"assistant-direct"},{"id":214,"title":"广州市科学技术局关于发布广州科技创新基金参股子基金申报指南的通知","url":"http://kjj.gz.gov.cn/xxgk/zwdt/tztg/wjgg/content/post_11048940.html","published_date":"2026-10-15","region":"广州市","level":"市级","source_id":"kjj_wjgg","source_name":"广州市科学技术局·文件公告","category":"科技公告","score":13,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["管理办法","投资","申报","股权投资","融资","投资规模","基金"],"doc_no":"","department":"广州市科学技术局","summary":"各有关单位: 根据《广州科技创新基金管理办法》,现发布广州科技创新基金(以下简称科技创新基金)参股子基金申报指南。有关事项如下: 一、重点支持方向和投资要求 (一)参股子基金类别。 科技创新基金聚焦支持原创性技术、关键核心技术、颠覆性技术成果转化与产业化,全面支持投资阶段为初创期的项目,着力“投早、投小、投长期、投硬科技”。科技创新基金参股子基金分为种子类参…","attachments":1,"attachments_downloaded":1,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市科学技术局发布广州科技创新基金参股子基金申报指南，基金坚持“投早、投小、投长期、投硬科技”，分种子类和创投类参股子基金，明确申报机构与基金管理机构条件、管理费上限、单项目投资规模、让利与退出机制，基金对单支子基金出资比例原则上不超过40%，常年受理申报。","ai_tags":["科技创新基金","参股子基金","股权投资","投早投小","申报指南"],"ai_audience":"股权投资机构、创投机构、基金管理机构","ai_confidence":0.92,"ai_model":"assistant-direct"},{"id":332,"title":"广州市南沙区科学技术局关于印发《广州市南沙区科技创新母基金直接股权投资实施细则》的通知","url":"http://www.gzns.gov.cn/zwgk/zcwjjjd/zcwj/content/post_11047282.html","published_date":"2026-10-14","region":"南沙区","level":"区级","source_id":"gzns_zcwj","source_name":"广州市南沙区人民政府·政策文件","category":"政策文件","score":21,"primary_topic":"investment","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["规划","管理办法","投资","股权投资","融资","社会资本","基金","集成电路","半导体","智能网联","低空经济","机器人"],"doc_no":"穗南科规字〔2026〕1号","department":"广州市南沙区科学技术局","summary":"穗南科规字〔2026〕1号广州市南沙区科学技术局关于印发《广州市南沙区科技创新母基金直接股权投资实施细则》的通知各有关单位: 《广州市南沙区科技创新母基金直接股权投资实施细则》已按程序审批同意,现印发给你们,请认真组织实施。实施过程中遇到的问题,请径向广州市南沙区科学技术局反映。广州市南沙区科学技术局2026年10月10日广州市南沙区科技创新母基金直接股权投…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"南沙区科技局印发《广州市南沙区科技创新母基金直接股权投资实施细则》，直投资金原则不超过科创母基金财政实缴规模的10%，单个企业投资额度不超500万元、累计持股原则上不超20%，聚焦智能网联与新能源汽车、生物医药、半导体等硬科技天使类项目，并建立投资损失容忍机制。","ai_tags":["科创母基金","直接投资","股权投资","风险容忍","南沙区"],"ai_audience":"南沙硬科技初创企业、投资机构及区科技部门","ai_confidence":0.95,"ai_model":"assistant-direct"},{"id":429,"title":"参展获誉双向出彩!增城借势投洽会拓招商新机","url":"http://www.zc.gov.cn/tz/tzzx/content/post_11016900.html","published_date":"2026-09-25","region":"增城区","level":"区级","source_id":"zc_tzzx","source_name":"广州市增城区人民政府·投资信息","category":"投资信息","score":13,"primary_topic":"investment","topic_ids":["planning","investment","computer"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业"],"matched_terms":["规划","产业布局","投资","招商","申报","用地","电子信息","集成电路","半导体","算力"],"doc_no":"","department":"","summary":"第二十六届中国国际投资贸易洽谈会增城收获满满!增城经济技术开发区(以下简称“增城经开区”)一举斩获两项国家级改革百佳案例,新材料产业园在行业顶尖会议中崭露头角,收获多家企业来访交流意向,招商工作与品牌建设实现双向突破。 为抢抓这场国家级对外开放盛会机遇,增城组建由开发区投促局、开发区商务局、区产投集团等组成的招商小分队奔赴现场。参会期间,小分队深度参与多场专…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"增城组建招商小分队参加第二十六届中国国际投资贸易洽谈会,增城经济技术开发区两项改革举措入选2026年度《中国开发区改革创新典型案例》,并重点推介增城高端电子信息新材料产业园。该园区为广东省重点建设项目、规划总用地1649亩;参会期间累计走访百余家市场主体,形成7家具备合作意愿的项目线索。","ai_tags":["招商引资","投洽会","增城经济技术开发区","电子信息新材料","产业园"],"ai_audience":"半导体与电子材料企业、增城招商部门","ai_confidence":0.88,"ai_model":"assistant-direct"},{"id":333,"title":"广州市南沙区人民政府办公室关于印发广州市南沙区科技创新母基金管理办法(2026年修订版)的通知","url":"http://www.gzns.gov.cn/zwgk/zcwjjjd/zcwj/content/post_11020603.html","published_date":"2026-09-24","region":"南沙区","level":"区级","source_id":"gzns_zcwj","source_name":"广州市南沙区人民政府·政策文件","category":"政策文件","score":25,"primary_topic":"investment","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["规划","指导意见","管理办法","战略性新兴产业","投资","引导基金","奖励","申报","投资计划","股权投资","融资","投资规模","社会资本","基金","集成电路","半导体","智能网联","低空经济","机器人"],"doc_no":"穗南府办规〔2026〕5号","department":"广州市南沙区人民政府办公室","summary":"穗南府办规〔2026〕5号广州市南沙区人民政府办公室关于印发广州市南沙区科技创新母基金管理办法(2026年修订版)的通知各镇(街),区政府各部门、各直属机构: 《广州市南沙区科技创新母基金管理办法(2026年修订版)》已经管委会、区政府同意,现印发给你们,请认真组织实施。实施过程中遇到的问题,请径向区科技局反映。广州市南沙区人民政府办公室2026年9月20日…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"南沙区政府办公室印发《广州市南沙区科技创新母基金管理办法（2026年修订版）》，母基金目标规模100亿元，采取“子基金+直接投资”模式，直投资金原则上不超过财政实缴规模10%。重点投向智能网联与新能源汽车、生物医药、半导体与集成电路、低空经济等产业，并明确子基金出资比例、申报机构条件及管理费标准。","ai_tags":["科创母基金","股权投资","子基金","政府引导基金","南沙区"],"ai_audience":"股权投资机构、创投机构及科技企业","ai_confidence":0.93,"ai_model":"assistant-direct"},{"id":406,"title":"推动全球资本涌向“湾区棋眼”,广州南沙亮相中国国际投资贸易洽谈会","url":"http://www.gzns.gov.cn/tzns/tzdt/nsdt/content/post_11003061.html","published_date":"2026-09-15","region":"南沙区","level":"区级","source_id":"gzns_tzdt","source_name":"广州市南沙区人民政府·投资动态","category":"投资动态","score":14,"primary_topic":"investment","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["未来产业","新质生产力","产业布局","投资","投资促进","集成电路","半导体","数字经济","智能网联","人工智能","多模态"],"doc_no":"","department":"","summary":"9月8日—11日,以“扩大双向投资共促全球发展”为永久主题的第二十六届中国国际投资贸易洽谈会(下称“投洽会”)在福建厦门举行。投洽会上,广东围绕南沙、横琴、前海、河套等开放平台,以及人工智能应用场景等展示投资环境,举办投资广东说明会、中国(广东)—芬兰经贸合作交流会等活动。 作为投洽会的重要配套活动,投资广东说明会于9月7日下午举行,南沙开发区投资促进局相关…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"2026年9月8日至11日第二十六届中国国际投资贸易洽谈会在厦门举行，广州南沙组团参展并亮相投资广东说明会。南沙开发区投资促进局向海内外客商推介区位、政策与产业优势，称今年上半年南沙GDP增长11.5%，近两年整备土地超12000亩，正推进七大产业园区建设，并携香港科技大学（广州）等企业展品参展。","ai_tags":["投洽会","招商引资","南沙","城市推介"],"ai_audience":"境内外投资机构、意向落户南沙的企业","ai_confidence":0.92,"ai_model":"assistant-direct"},{"id":219,"title":"广州市科学技术局关于征集广州科技创新基金托管银行的通知","url":"http://kjj.gz.gov.cn/xxgk/zwdt/tztg/wjgg/content/post_11005778.html","published_date":"2026-09-15","region":"广州市","level":"市级","source_id":"kjj_wjgg","source_name":"广州市科学技术局·文件公告","category":"科技公告","score":11,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["管理办法","产业体系","现代化产业体系","投资","引导基金","申报","融资","基金"],"doc_no":"穗科规字〔2026〕3号","department":"广州市科学技术局","summary":"各有关单位: 为促进国家重大区域战略实施,支持粤港澳大湾区建设,加快构建广州现代化产业体系,推动原创性技术、关键核心技术、颠覆性技术成果转化与产业化,根据《广州科技创新基金管理办法》(穗科规字〔2026〕3号),现面向社会公开征集广州科技创新基金(以下简称科技创新基金)托管银行。有关事项通知如下: 一、科技创新基金基本情况 广州科技创新基金目标总规模200亿…","attachments":1,"attachments_downloaded":1,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市科学技术局面向社会公开征集广州科技创新基金托管银行。该基金目标总规模200亿元、存续期20年，以母基金方式参股子基金。申报银行须具备私募基金托管资格等条件，于2026年9月30日前提交材料，市科技局经形式审查、专家评审后确定。","ai_tags":["科技创新基金","托管银行","母基金","征集","广州"],"ai_audience":"银行机构、基金托管业务部门","ai_confidence":0.92,"ai_model":"assistant-direct"},{"id":218,"title":"广州市科学技术局关于征集广州科技创新基金受托管理机构的通知","url":"http://kjj.gz.gov.cn/xxgk/zwdt/tztg/wjgg/content/post_11005794.html","published_date":"2026-09-15","region":"广州市","level":"市级","source_id":"kjj_wjgg","source_name":"广州市科学技术局·文件公告","category":"科技公告","score":10,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["管理办法","产业体系","现代化产业体系","投资","申报","股权投资","基金"],"doc_no":"穗科规字〔2026〕3号","department":"广州市科学技术局","summary":"各有关单位: 为促进国家重大区域战略实施,支持粤港澳大湾区建设,加快构建广州现代化产业体系,推动原创性技术、关键核心技术、颠覆性技术成果转化与产业化,根据《广州科技创新基金管理办法》(穗科规字〔2026〕3号),现面向社会公开征集广州科技创新基金(以下简称科技创新基金)受托管理机构。有关事项通知如下: 一、科技创新基金基本情况 广州科技创新基金目标总规模20…","attachments":1,"attachments_downloaded":1,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市科技局面向社会公开征集广州科技创新基金受托管理机构。该基金目标总规模200亿元、存续期20年，以母基金方式参股投资机构设立的子基金。受托机构原则上为私募股权或创业投资机构，实缴注册资本不低于1亿元，有至少5名3年以上相关经历且具备基金从业资格人员，申报材料须于2026年9月30日前提交。","ai_tags":["科技创新基金","母基金","受托管理机构","股权投资"],"ai_audience":"私募股权与创投机构、基金管理机构","ai_confidence":0.93,"ai_model":"assistant-direct"},{"id":245,"title":"广州市工业和信息化局关于印发广州产业发展基金管理办法的通知","url":"https://gxj.gz.gov.cn/yw/zchb/zcwj/yshjzc/content/post_10993603.html","published_date":"2026-09-07","region":"广州市","level":"市级","source_id":"gxj_zcwj","source_name":"广州市工业和信息化局·政策原文","category":"政策文件","score":26,"primary_topic":"investment","topic_ids":["planning","investment","computer"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业"],"matched_terms":["规划","指导意见","管理办法","产业布局","产业体系","现代化产业体系","投资","发展基金","申报","股权投资","融资","社会资本","基金","信息化"],"doc_no":"穗工信规〔2026〕2号","department":"广州市工业和信息化局","summary":"穗工信规〔2026〕2号广州市工业和信息化局关于印发广州产业发展基金管理办法的通知各有关单位: 《广州产业发展基金管理办法》已经市人民政府同意,现印发给你们,请遵照执行。 广州市工业和信息化局 2026年9月3日广州产业发展基金管理办法第一章 总则 第一条 为支持粤港澳大湾区建设,贯彻落实省委、省政府“制造业当家”以及市委、市政府“坚持产业第一、制造业立市”…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市工业和信息化局印发《广州产业发展基金管理办法》（穗工信规〔2026〕2号），明确产发基金通过子基金、行业母基金等引导社会资本，重点支持优势产业和新兴产业。产发基金对子基金认缴比例原则上不超过20%、金额不超过10亿元，办法有效期5年。","ai_tags":["产业基金","政府投资基金","子基金","股权投资"],"ai_audience":"基金管理机构、股权投资机构、产业主管部门","ai_confidence":0.94,"ai_model":"assistant-direct"},{"id":407,"title":"智车之城链动长三角!广州智能网联与新能源汽车专场交流活动在沪举办","url":"http://www.gzns.gov.cn/tzns/tzdt/nsdt/content/post_10986621.html","published_date":"2026-09-02","region":"南沙区","level":"区级","source_id":"gzns_tzdt","source_name":"广州市南沙区人民政府·投资动态","category":"投资动态","score":15,"primary_topic":"computer","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["十五五","行动计划","产业体系","投资","用地","软件","芯片","信息化","智能网联","互联网","算法","自动驾驶"],"doc_no":"","department":"","summary":"8月26日,“机遇之城 热气腾腾”广州智能网联与新能源汽车专场交流活动在上海顺利举办。本次活动由广州市工业和信息化局、广州市投资发展委员会办公室联合主办,20家国内知名汽车企业代表,广东省驻沪办事处,黄埔、花都、番禺、南沙四区相关负责人齐聚现场,共探智能网联与新能源汽车产业协同发展新机遇,携手开启跨区域产业合作新征程。 产业基地雄厚,汽车支柱优势突出 广州是…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"8月26日，“机遇之城 热气腾腾”广州智能网联与新能源汽车专场交流活动在上海举办，由广州市工信局、市投资发展委员会办公室联合主办，20家国内知名汽车企业代表及黄埔、花都、番禺、南沙四区负责人参加，现场推介广州产业环境与政策，推动与长三角汽车产业跨区域协同合作。","ai_tags":["智能网联汽车","新能源汽车","招商引资","产业推介","广州"],"ai_audience":"智能网联与新能源汽车产业链企业","ai_confidence":0.8,"ai_model":"assistant-direct"},{"id":433,"title":"2026增城—四会农文旅交流季暨招商推介会顺利举行","url":"http://www.zc.gov.cn/tz/tzzx/content/post_10899719.html","published_date":"2026-07-13","region":"增城区","level":"区级","source_id":"zc_tzzx","source_name":"广州市增城区人民政府·投资信息","category":"投资信息","score":5,"primary_topic":"investment","topic_ids":["investment"],"topics":["投资与资金倾向"],"matched_terms":["投资","招商"],"doc_no":"","department":"","summary":"盛夏荔红,双城共赴。7月9日至10日,由广州市增城区文化广电旅游体育局、肇庆市四会市文化广电旅游体育局、广州市增城区“百千万工程”帮扶协作驻肇庆市四会市工作队联合主办的“增会同心·大桔大荔”2026增城—四会农文旅交流季系列活动在增城区拉开帷幕。四会市副市长韩党正、邹润昌,广州市增城经济技术开发区党工委委员、管委会副主任张英智参加活动。 当前,增城与四会紧扣…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"2026增城—四会农文旅交流季暨招商推介会举行，两地以增城荔枝与四会砂糖桔两大国家地理标志产品为纽带，开展招商推介、主题旅游线路发布和消费市集，现场签定重点农文旅投资合作项目并签署旅行社客源互送协议。","ai_tags":["农文旅","招商推介会","对口帮扶协作"],"ai_audience":"文旅企业、投资商、地方文旅部门","ai_confidence":0.7,"ai_model":"assistant-direct"},{"id":482,"title":"《增城区推动经济高质量发展引导基金管理办法(2026年修订版)》政策解读","url":"http://www.zc.gov.cn/gk/zcjd/wzjd/content/post_10890147.html","published_date":"2026-07-06","region":"增城区","level":"区级","source_id":"zc_zcjd","source_name":"广州市增城区人民政府·政策解读（文字解读）","category":"政策解读","score":18,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["规划","指导意见","管理办法","投资","引导基金","投资促进","股权投资","社会资本","基金"],"doc_no":"国办发〔2025〕1号","department":"","summary":"一、编制背景 《增城区推动经济高质量发展引导基金管理办法》(以下简称《引导基金管理办法》)自2届29次区政府常务会议和一届〔2018〕第28次区委常委会审议通过,并于2018年11月9日印发以来,先后于2021年4月完成第一次修订、2024年6月完成第二次修订,在引导社会资本、支持重点产业、提升财政资金效能等方面取得了一定成效。为持续适应国家与地方对政府投资…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"增城区发布《增城区推动经济高质量发展引导基金管理办法（2026年修订版）》政策解读，第三次修订将决策权限下沉至受托管理机构，细化子基金返投认定，明确直接股权投资单笔不超3000万元、单项目累计不超5000万元，种子、天使直投允许100%亏损并设风险准备金。","ai_tags":["引导基金","股权投资","返投认定","政策解读"],"ai_audience":"基金管理机构、被投企业、投资者","ai_confidence":0.85,"ai_model":"assistant-direct"},{"id":410,"title":"增城经济技术开发区投资促进局关于印发增城区推动经济高质量发展引导基金管理办法(2026年修订版)的通知","url":"http://www.zc.gov.cn/tz/tzzc/content/post_10890174.html","published_date":"2026-07-06","region":"增城区","level":"区级","source_id":"zc_tzzc","source_name":"广州市增城区人民政府·投资政策","category":"投资政策","score":38,"primary_topic":"investment","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["规划","管理办法","战略性新兴产业","投资","引导基金","专项资金","奖励","申报","固定资产投资","投资计划","投资促进","股权投资","融资","社会资本","基金","信息技术","大数据","区块链","工业互联网","互联网","低空经济","人工智能","机器人"],"doc_no":"增开投促规字〔2026〕1号","department":"增城经济技术开发区投资促进局","summary":"增开投促规字〔2026〕1号 增城经济技术开发区投资促进局关于印发增城区推动经济高质量发展引导基金管理办法(2026年修订版)的通知各镇政府、街道办事处,区政府各部门、各直属机构,开发区各部门: 《增城区推动经济高质量发展引导基金管理办法(2026年修订版)》业经区政府常务会议审议通过,现印发给你们,请认真遵照执行。执行过程中遇到的问题,请径向开发区投资促进…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"增城区修订发布推动经济高质量发展引导基金管理办法（2026年修订版）。引导基金首期规模4亿元、存续期20年，以参股子基金或直接股权投资方式支持新经济新动能项目，直投不超当期实缴规模50%、单项目不超3000万元，参股子基金单只最高出资5000万元，投向人工智能、新能源汽车、低空经济等战略性新兴产业。","ai_tags":["引导基金","股权投资","产业基金","招商引资","增城区"],"ai_audience":"基金管理机构、股权投资机构、拟落户增城的科技企业","ai_confidence":0.94,"ai_model":"assistant-direct"},{"id":320,"title":"广州市发展和改革委员会 广州市规划和自然资源局关于印发广州市产业用地指南(2026年版)的通知","url":"http://fgw.gz.gov.cn/fzgg/fzgh/content/post_10749522.html","published_date":"2026-03-31","region":"广州市","level":"市级","source_id":"fgw_fzgh","source_name":"广州市发展和改革委员会·发展规划","category":"发展规划","score":12,"primary_topic":"investment","topic_ids":["planning","investment"],"topics":["规划与政策","投资与资金倾向"],"matched_terms":["规划","产业用地","用地"],"doc_no":"","department":"广州市发展和改革委员会 广州市规划和自然资源局","summary":"各有关单位: 《广州市产业用地指南(2026年版)》已经市政府同意,现印发给你们,请认真贯彻执行。执行过程中遇到的问题,请径向市发展改革委、市规划和自然资源局反映。 附件:《广州市产业用地指南(2026年版)》.pdf 广州市发展和改革委员会 广州市规划和自然资源局 2026年3月25日 公开方式:主动公开","attachments":1,"attachments_downloaded":1,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"广州市发展改革委、广州市规划和自然资源局联合印发《广州市产业用地指南（2026年版）》，已经市政府同意，要求各有关单位认真贯彻执行，执行中问题径向市发展改革委、市规划和自然资源局反映。指南全文以附件形式发布，2026年3月25日印发，主动公开。","ai_tags":["产业用地","用地指南","土地供应","产业项目","广州市"],"ai_audience":"各区产业招商、规划部门及拿地企业、园区开发者","ai_confidence":0.72,"ai_model":"assistant-direct"},{"id":493,"title":"《增城区推动经济高质量发展引导基金管理办法(第二次修订版)》政策解读","url":"http://www.zc.gov.cn/gk/zcjd/wzjd/content/post_9724232.html","published_date":"2024-06-25","region":"增城区","level":"区级","source_id":"zc_zcjd","source_name":"广州市增城区人民政府·政策解读（文字解读）","category":"政策解读","score":29,"primary_topic":"investment","topic_ids":["planning","investment","computer","ai"],"topics":["规划与政策","投资与资金倾向","计算机与软件产业","人工智能"],"matched_terms":["规划","十四五","管理办法","战略性新兴产业","投资","引导基金","扶持","申报","投资促进","股权投资","社会资本","基金","信息技术","大数据","区块链","工业互联网","互联网","低空经济","人工智能","机器人"],"doc_no":"财预〔2015〕210号","department":"","summary":"《增城区推动经济高质量发展引导基金管理办法(第二次修订版)》(下称《引导基金管理办法(第二次修订版)》)已于2024年6月25日公布,解读如下: 一、编制背景 《增城区推动经济高质量发展引导基金管理办法》(以下简称《引导基金管理办法》)业经2届29次区政府常务会议和一届〔2018〕第28次区委常委会审议通过,并于2018年11月9日印发,于2021年4月进行…","attachments":0,"attachments_downloaded":0,"first_seen_at":"2026-12-18 08:38:08","ai_category":"地区投资类","ai_summary":"增城区发布《增城区推动经济高质量发展引导基金管理办法（第二次修订版）》政策解读，介绍修订背景与流程，明确设立引导基金管理小组及办公室、受托管理机构职责，子基金投向战略性新兴产业、现代服务业等方向，单项目投资不超子基金资产总值20%，并说明评审会七分之六通过机制及退出定价方式。","ai_tags":["引导基金","股权投资","子基金","政策解读","增城区"],"ai_audience":"基金管理机构、社会资本、拟融资企业","ai_confidence":0.86,"ai_model":"assistant-direct"}],"topics":[{"id":"planning","name":"规划与政策"},{"id":"investment","name":"投资与资金倾向"},{"id":"computer","name":"计算机与软件产业"},{"id":"ai","name":"人工智能"}],"regions":["广东省","广州市","南沙区","增城区"],"sources":["广东省人民政府·文件库（全部文件）","广东省发展和改革委员会·业务通知","广东省工业和信息化厅·政策规划","广东省工业和信息化厅·项目资金","广东省科学技术厅·通知公告","广州市人民政府·通知公告","广州市南沙区人民政府·投资动态","广州市南沙区人民政府·政策文件","广州市南沙区人民政府·通知公告","广州市发展和改革委员会·发展规划","广州市发展和改革委员会·通知公告","广州市增城区人民政府·投资信息","广州市增城区人民政府·投资政策","广州市增城区人民政府·政策解读（文字解读）","广州市增城区人民政府·规划计划","广州市增城区人民政府·通知公告","广州市工业和信息化局·政策原文","广州市工业和信息化局·结果公示","广州市工业和信息化局·通知公告","广州市工业和信息化局·项目征集","广州市科学技术局·文件公告"],"category":{"type":"category","id":"地区投资类"},"minScore":3,"updatedAt":"2026-12-18 08:38:08","totalAll":496,"aiCategories":["地区政策类","地区规划类","地区发展类","地区投资类","地区资金补贴类","地区政务公告类","地区统计数据类","其他"],"hasPending":false};</script>
+<script>
+(function () {
+  const D = window.__PAGE_DATA__ || {records: [], topics: [], regions: [], sources: [], category: {}, minScore: 3, aiCategories: [], hasPending: false};
+  const PAGE_SIZE = 48;
+  const cat = D.category || {};
+  const state = {
+    q: "",
+    region: cat.type === "region" ? cat.id : "",
+    topic: cat.type === "topic" ? cat.id : "",
+    aiCategory: cat.type === "category" ? cat.id : "",
+    source: "",
+    onlyMatched: false,
+    sort: "date",
+    limit: PAGE_SIZE
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+  function topicClass(id) {
+    return ["planning", "investment", "computer", "ai"].indexOf(id) >= 0 ? "t-" + id : "t-other";
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    let arr = D.records.filter((r) => {
+      if (state.aiCategory) {
+        if (state.aiCategory === "__pending__") { if (r.ai_category) return false; }
+        else if (r.ai_category !== state.aiCategory) return false;
+      }
+      if (state.region && r.region !== state.region) return false;
+      if (state.topic) {
+        if (state.topic === "other") { if (r.topic_ids.length > 0) return false; }
+        else if (r.topic_ids.indexOf(state.topic) < 0) return false;
+      }
+      if (state.source && r.source_name !== state.source) return false;
+      if (state.onlyMatched && r.score < D.minScore) return false;
+      if (q) {
+        const hay = [r.title, r.ai_summary, r.summary, r.ai_tags.join(" "), r.matched_terms.join(" "), r.ai_category, r.doc_no, r.department, r.region, r.source_name, r.topics.join(" ")].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    const byDate = (a, b) => String(b.published_date || "").localeCompare(String(a.published_date || "")) || String(b.id || "").localeCompare(String(a.id || ""));
+    if (state.sort === "score") arr.sort((a, b) => b.score - a.score || byDate(a, b));
+    else if (state.sort === "seen") arr.sort((a, b) => String(b.first_seen_at || "").localeCompare(String(a.first_seen_at || "")) || byDate(a, b));
+    else arr.sort((a, b) => byDate(a, b) || b.score - a.score);
+    return arr;
+  }
+
+  function card(r) {
+    let badges = r.ai_category
+      ? '<span class="badge ai-cat">' + esc(r.ai_category) + "</span>"
+      : '<span class="badge t-other">待AI分类</span>';
+    if (r.topics.length) {
+      badges += r.topics.map((t, i) => '<span class="badge ' + topicClass(r.topic_ids[i]) + '">' + esc(t) + "</span>").join("");
+    }
+    const tags = (r.ai_tags && r.ai_tags.length) ? r.ai_tags : (r.matched_terms || []);
+    const usingAiTags = (r.ai_tags && r.ai_tags.length) ? true : false;
+    const terms = tags.slice(0, 10).map((t) => '<span class="term' + (usingAiTags ? " ai" : "") + '">' + esc(t) + "</span>").join("");
+    const moreTerms = tags.length > 10 ? '<span class="term">+' + (tags.length - 10) + "</span>" : "";
+    const url = esc(r.url);
+    const scoreHot = r.score >= D.minScore ? " hot" : "";
+    const summaryHtml = r.ai_summary
+      ? '<p class="summary"><span class="ai-label">AI 摘要</span>' + esc(r.ai_summary) + "</p>"
+      : (r.summary ? '<p class="summary">' + esc(r.summary) + "</p>" : "");
+    return '<article class="card">'
+      + '<div class="card-top"><div class="badges">' + badges + '</div><span class="score' + scoreHot + '">规则相关度 ' + r.score + "</span></div>"
+      + '<h2><a href="' + url + '" target="_blank" rel="noopener">' + esc(r.title) + "</a></h2>"
+      + '<div class="meta"><span>📅 ' + esc(r.published_date || "未知日期") + "</span>"
+      + "<span>📍 " + esc(r.region || "") + " · " + esc(r.level || "") + "</span>"
+      + "<span>🏛 " + esc(r.source_name || "") + "</span>"
+      + (r.doc_no ? "<span>📄 " + esc(r.doc_no) + "</span>" : "")
+      + (r.ai_audience ? "<span>🎯 " + esc(r.ai_audience) + "</span>" : "")
+      + "</div>"
+      + summaryHtml
+      + (terms ? '<div class="terms">' + (usingAiTags ? "AI 标签：" : "命中：") + terms + moreTerms + "</div>" : "")
+      + '<div class="card-foot"><span>' + (r.attachments ? "附件 " + r.attachments + " 个（已下载 " + r.attachments_downloaded + "）" : "无附件") + "</span>"
+      + '<a class="go" href="' + url + '" target="_blank" rel="noopener">查看原文 ↗</a></div>'
+      + "</article>";
+  }
+
+  function render() {
+    const arr = filtered();
+    const shown = arr.slice(0, state.limit);
+    const list = $("list");
+    if (!shown.length) {
+      list.innerHTML = '<div class="empty">没有符合条件的文章，换个关键词或筛选条件试试。</div>';
+    } else {
+      list.innerHTML = shown.map(card).join("");
+    }
+    $("count").innerHTML = "显示 <strong>" + shown.length + "</strong> / 共 <strong>" + arr.length + "</strong> 篇"
+      + (arr.length !== D.records.length ? "（当前页面范围共 " + D.records.length + " 篇）" : "");
+    const btn = $("more-btn");
+    if (btn) {
+      if (shown.length < arr.length) {
+        btn.style.display = "inline-block";
+        btn.textContent = "加载更多（还有 " + (arr.length - shown.length) + " 篇）";
+      } else {
+        btn.style.display = "none";
+      }
+    }
+  }
+
+  function bind() {
+    const q = $("q");
+    if (q) q.addEventListener("input", () => { state.q = q.value; state.limit = PAGE_SIZE; render(); });
+    ["aiCategory", "region", "topic", "source", "sort"].forEach((key) => {
+      const el = $(key);
+      if (el) el.addEventListener("change", () => { state[key] = el.value; state.limit = PAGE_SIZE; render(); });
+    });
+    const only = $("onlyMatched");
+    if (only) only.addEventListener("change", () => { state.onlyMatched = only.checked; state.limit = PAGE_SIZE; render(); });
+    const btn = $("more-btn");
+    if (btn) btn.addEventListener("click", () => { state.limit += PAGE_SIZE; render(); });
+  }
+
+  function fillSelect(id, items) {
+    const el = $(id);
+    if (!el) return;
+    items.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.value;
+      opt.textContent = item.label;
+      el.appendChild(opt);
+    });
+  }
+
+  fillSelect("aiCategory", (D.aiCategories || []).map((c) => ({value: c, label: c})).concat(D.hasPending ? [{value: "__pending__", label: "待AI分类"}] : []));
+  fillSelect("region", D.regions.map((r) => ({value: r, label: r})));
+  fillSelect("topic", D.topics.map((t) => ({value: t.id, label: t.name})).concat([{value: "other", label: "其他（未命中主题）"}]));
+  fillSelect("source", D.sources.map((s) => ({value: s, label: s})));
+  bind();
+  render();
+})();
+</script>
+</body>
+</html>
